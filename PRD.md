@@ -26,40 +26,24 @@ Create a **single-file interactive mobile-first wedding invitation website** (`i
 - **Google Maps Link:** `https://www.google.com/maps/dir//Ghanshyam+Colony,+Pilibhit,+Uttar+Pradesh+262001/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x39a03f4e23ea5015:0x1d4ef4757c0183d8?entry=s&ved=1t:269504&ictx=111`
 
 ### Functions *(name | day & date | time | place | dress code | colour)*
-1. **Mata Pujan** | Thursday, 18 February 2027 | 10:00 AM *(adjustable)* | J P Hotel and Wedding Square | Traditional · Beige (`#e8dcc8`)
-2. **Haldi** | Thursday, 18 February 2027 | 1:00 PM *(adjustable)* | J P Hotel and Wedding Square | Wear Yellow (`#eab308`) *(uses pre-blurred `Haldi.jpeg` backdrop)*
-3. **Mehendi** | Thursday, 18 February 2027 | 4:00 PM *(adjustable)* | J P Hotel and Wedding Square | Wear Green (`#2e7d32`) *(uses pre-blurred `Mehandi.jpeg` backdrop)*
-4. **Sangeet** | Thursday, 18 February 2027 | 7:30 PM *(adjustable)* | J P Hotel and Wedding Square | Indo-Western · Purple & Pink (`#7e22ce`, `#ec4899`)
-5. **Lagan / Tika / Tewa** | Friday, 19 February 2027 | 4:00 PM *(adjustable)* | J P Hotel and Wedding Square | Traditional · Saffron & Gold (`#d97706`, `#d4af37`) *(uses pre-blurred `Tika.jpeg` backdrop)*
-6. **Engagement** | Saturday, 20 February 2027 | 10:00 PM | J P Hotel and Wedding Square | Cocktail / Indo-Western · Champagne & Rose (`#e8cf8a`, `#c84d65`) *(uses pre-blurred `Engagement.jpeg` backdrop)*
-7. **Baraat & Pheras** | Saturday, 20 February 2027 | 8:00 PM Baraat · 11:00 PM Pheras | J P Hotel and Wedding Square | Festive · Red & Gold (`#b91c1c`, `#d4af37`) *(uses pre-blurred `Phere.jpeg` backdrop)*
-8. **Grand Reception** *(featured in Section 6)* | Saturday, 20 February 2027 | 8:00 PM onwards | J P Hotel and Wedding Square | Festive Formal · Wine & Gold (`#6e1f2f`, `#d4af37`)
+1. **Haldi** | Thursday, 18 February 2027 | 1:00 PM onwards | J P Hotel and Wedding Square | Wear Yellow (`#eab308`) *(event backdrop: `Haldi.jpeg`)*
+2. **Mehendi** | Thursday, 18 February 2027 | 4:00 PM onwards | J P Hotel and Wedding Square | Wear Green (`#2e7d32`) *(event backdrop: `Mehandi.jpeg`)*
+3. **Baraat Arrival** | Saturday, 20 February 2027 | 8:00 PM | J P Hotel and Wedding Square | Festive · Royal & Gold (`#b91c1c`, `#d4af37`) *(event backdrop: `Baarat_Aagman.jpeg`)*
+4. **Engagement** | Saturday, 20 February 2027 | 10:00 PM | J P Hotel and Wedding Square | Cocktail · Champagne & Rose (`#e8cf8a`, `#c84d65`) *(event backdrop: `Engagement.jpeg`)*
+5. **Pheras** | Saturday, 20 February 2027 | 11:00 PM | J P Hotel and Wedding Square | Festive · Red & Gold (`#b91c1c`, `#d4af37`) *(event backdrop: `Phere.jpeg`)*
 
-### Uploaded Event Photos *(8 Local `960×1280` JPEG Files — Static Captions Editable Later)*
-- **Photo #1 (`./Home.jpeg`):**
-  - Usage: Soft, pre-blurred, slowly zooming background behind the names on the first page inside a thin champagne-gold arch frame; also slide 1 in "Our Story".
-  - Caption: *"Two hearts, one timeless promise"*
-- **Photo #2 (`./Haldi.jpeg`):**
-  - Caption: *"Sunlit turmeric blessings & joyful laughter"*
-- **Photo #3 (`./Mehandi.jpeg`):**
-  - Caption: *"Intricate henna hues & timeless traditions"*
-- **Photo #4 (`./Tika.jpeg`):**
-  - Caption: *"Sacred blessings of Lagan & Tika"*
-- **Photo #5 (`./Reception_Start.jpeg`):**
-  - Caption: *"An evening of warm welcomes & celebration"*
-- **Photo #6 (`./Baarat_Aagman.jpeg`):**
-  - Caption: *"Music, dhol & the grand Baraat arrival"*
-- **Photo #7 (`./Engagement.jpeg`):**
-  - Caption: *"Rings exchanged, forever sealed"*
-- **Photo #8 (`./Phere.jpeg`):**
-  - Caption: *"Seven sacred vows around the holy fire"*
+### Uploaded Event Photos *(Local `960×1280` JPEG Files)*
+- **Hero Arch Background (`./Home.jpeg`):** Soft, pre-blurred, slowly zooming background behind the names on Page 1 inside a thin champagne-gold arch frame.
+- **Haldi Card (`./Haldi.jpeg`):** Event backdrop for the *Haldi* card in Wedding Festivities.
+- **Mehendi Card (`./Mehandi.jpeg`):** Event backdrop for the *Mehendi* card in Wedding Festivities.
+- **Baraat Arrival Card (`./Baarat_Aagman.jpeg`):** Event backdrop for the *Baraat Arrival* card in Wedding Festivities.
+- **Engagement Card (`./Engagement.jpeg`):** Event backdrop for the *Engagement* card in Wedding Festivities.
+- **Pheras Card (`./Phere.jpeg`):** Event backdrop for the *Pheras* card in Wedding Festivities.
 
-> **Resilience Requirement:** Include graceful image fallback handling (`onerror`) with a wine-and-gold monogrammed placeholder card if an image fails to load.
+> **Resilience Requirement:** Include graceful image fallback handling (`onerror`) to cached vector scene artwork if an image fails to load.
 
-### Music *(Active Mode: YouTube Link; Optional MP3 Mode Supported)*
-- **Active Configuration:** Compact floating **"Our song"** pill button in the bottom-right corner opening the official T-Series *"Din Shagna Da"* YouTube link in a new tab (`target="_blank" rel="noopener noreferrer"`):
-  - **YouTube Link:** `https://www.youtube.com/watch?v=0_jqfezGhjI`
-- **Optional Local MP3 Mode:** `INVITE_DATA.music.audioSrc` is ready to accept an `.mp3` path/data-URI if attached later; when present, it auto-fades in on book open, loops, and switches the floating pill to a **Play / Pause** toggle.
+### Music *(Active Mode: Attached MP3 Click-to-Play)*
+- **Active Configuration:** Preloads `./Mangal_Rang.mp3` without autoplay; plays softly inside the page with a volume fade-in (`0 → 0.45`) only when the guest clicks the floating **Play / Pause** pill button in the bottom-right corner, loops continuously, and pauses automatically when the tab is hidden.
 
 ### Language
 - **Selected:** `English` (warm, dignified English retaining traditional Indian ceremony names).
@@ -95,23 +79,20 @@ Create a **single-file interactive mobile-first wedding invitation website** (`i
 - Below the scroll: one-line live countdown (`DD days · HH hrs · MM min · SS sec` to `2027-02-20T23:00:00+05:30`) and an **"Add to calendar"** `.ics` download button.
 
 ### 4. Wedding Festivities — Swipeable 3D Card Carousel
-- Infinite-loop, one-card-per-swipe 3D perspective carousel showcasing all 7 ceremonies (*Mata Pujan*, *Haldi*, *Mehendi*, *Sangeet*, *Lagan / Tika / Tewa*, *Engagement*, *Baraat & Pheras*).
+- Infinite-loop, one-card-per-swipe 3D perspective carousel showcasing all 5 ceremonies (*Haldi*, *Mehendi*, *Baraat Arrival*, *Engagement*, *Pheras*).
 - Active centre card sharp; adjacent cards scaled down, angled, and dimmed.
-- Each card displays a pre-blurred event scene (using the uploaded event artwork where available, or bespoke pre-blurred ritual illustrations), animated small icon, day & date, time, venue, and dress-code pill with colour swatch(es).
+- Each card displays its uploaded event-wise background photo (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`) behind a soft wine-tinted vignette scrim for crisp readability, animated small icon, day & date, time, venue, and dress-code pill with colour swatch(es).
 
-### 5. Our Story — Swipeable 3D Photo Carousel
-- Infinite-loop, one-slide-per-swipe 3D photo carousel showcasing all 8 uploaded local photos (`Home.jpeg`, `Haldi.jpeg`, `Mehandi.jpeg`, `Tika.jpeg`, `Reception_Start.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`) with static editable captions and pagination dots.
+### 5. A Few Loving Words *(Couple Note & Blessings Card)*
+- Ornate ivory-and-gold editorial card framed with inner champagne-gold hairlines, corner roses, and a gold lotus motif.
+- Displays a warm welcome message from **Gaurav & Prachi**, a gentle *"Your love and blessings are the greatest gift we could ever ask for"* note, and an italic gold sign-off (`— Gaurav & Prachi`), all editable in `INVITE_DATA.coupleNote`.
 
-### 6. Grand Reception
-- Deep wine-velvet card (`#6e1f2f`) with champagne-gold typography, animated gold sparkles, and blooming corner roses in two opposing corners.
-- Displays **Grand Reception**, **Saturday, 20 February 2027 · 8:00 PM onwards**, **J P Hotel and Wedding Square, Pilibhit**, and dress code (**Festive Formal · Wine & Gold**).
-
-### 7. Location
+### 6. Location
 - Illustrated map card with animated dashed travel route and pulsing location pin.
 - Tapping the map card or **"Get directions"** opens the Google Maps URL in a new tab.
 - **"Copy address"** copies `J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit, Uttar Pradesh 262001` to the clipboard with confirmation toast.
 
-### 8. Closing
+### 7. Closing
 - Gold **Ganesh ji** emblem, `"We can't wait to celebrate with you"`, and `"With love, the Malik & Tomar families"`.
 
 ---

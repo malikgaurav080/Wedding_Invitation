@@ -10,7 +10,7 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - Import `Playfair Display` and `Montserrat` from Google Fonts with `display=swap`.
   - Wrap the mobile canvas cleanly (`max-width: 430px` centered frame on desktop with blush backdrop; edge-to-edge on mobile phones).
 - [x] **1.2 Define centralized `INVITE_DATA` configuration object**
-  - Populated with **Gaurav Malik** (son of Anandveer Singh & Suman Malik) & **Prachi Tomar** (daughter of Anil Chaudhary), monogram `G & P`, closing `"With love, the Malik & Tomar families"`, ISO wedding date (`2027-02-20T23:00:00+05:30`), venue **J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit**, Google Maps link, 7 functions + Grand Reception, 8 local `.jpeg` files (`Home.jpeg`, `Haldi.jpeg`, `Mehandi.jpeg`, `Tika.jpeg`, `Reception_Start.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`), and `"Din Shagna Da"` YouTube link (`0_jqfezGhjI`).
+  - Populated with **Gaurav Malik** (son of Anandveer Singh & Suman Malik) & **Prachi Tomar** (daughter of Anil Chaudhary), monogram `G & P`, closing `"With love, the Malik & Tomar families"`, ISO wedding date (`2027-02-20T23:00:00+05:30`), venue **J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit**, Google Maps link, 5 Festivities functions, `coupleNote` welcome/blessings card, local `.jpeg` event backdrops (`Home.jpeg`, `Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`), and `./Mangal_Rang.mp3` audio playback.
 - [x] **1.3 Build pre-rendered SVG-to-bitmap asset cache**
   - Render complex SVG illustrations once at startup via offscreen `<canvas>` / `toDataURL()`:
     - Gold **Ganesh ji** emblem (cover, hero medallion, scroll header, closing).
@@ -33,8 +33,7 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - Fixed screen-corner/edge rose clusters (`z-index: 6`) that subtly bloom, sway, and translate/rotate with `requestAnimationFrame`-throttled scroll parallax (`transform` only).
   - Top-pinned marigold strings that swing gently based on scroll velocity/delta without occluding headings.
 - [x] **2.3 Build floating Music control**
-  - If `INVITE_DATA.music.audioSrc` is set: render a floating Play/Pause pill, fade volume in on book open, loop playback, and respect user toggle.
-  - Otherwise (active mode): render a compact **"Our song"** floating pill linking to `https://www.youtube.com/watch?v=0_jqfezGhjI` in a new tab.
+  - Uses `./Mangal_Rang.mp3` in `INVITE_DATA.music.audioSrc`: preloads audio behind loader with no autoplay, plays softly with fade-in only when the guest clicks the floating **Play / Pause** pill, loops continuously, and pauses on hidden tab.
 - [x] **2.4 Set up `IntersectionObserver` animation controller**
   - Pause off-screen CSS keyframe animations (`animation-play-state: paused`) whenever their section leaves the viewport or the tab is hidden (`visibilitychange`).
   - Trigger soft text reveal transitions (`opacity` + `translateY`) as content enters view.
@@ -61,20 +60,16 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - Render one-line live countdown (`DD days · HH hrs · MM min · SS sec`) synced to `2027-02-20T23:00:00+05:30`.
   - Implement **"Add to calendar"** button generating and downloading `Gaurav-Prachi-Wedding.ics`.
 - [x] **4.2 Wedding Festivities — Swipeable 3D Card Carousel**
-  - Render infinite-loop 3D perspective card carousel for all 7 functions (*Mata Pujan*, *Haldi*, *Mehendi*, *Sangeet*, *Lagan / Tika / Tewa*, *Engagement*, *Baraat & Pheras*).
+  - Render infinite-loop 3D perspective card carousel for all 5 functions (*Haldi*, *Mehendi*, *Baraat Arrival*, *Engagement*, *Pheras*).
   - Active centre card sharp and elevated; adjacent cards scaled down, angled, and softly dimmed; snap **one card per swipe** via touch gestures (plus tap on adjacent cards/arrows).
-  - Each card includes pre-rendered blurred ritual scene, animated small icon, day & date, time, venue, and dress-code pill with colour swatch(es).
-- [x] **4.3 Our Story — Swipeable 3D Photo Carousel**
-  - Render infinite-loop 3D swipeable photo carousel for all 8 uploaded `.jpeg` photos in `INVITE_DATA.photos`.
-  - Include static editable captions below each photo, interactive pagination dots, and graceful `onerror` fallback cards.
-- [x] **4.4 Grand Reception Card**
-  - Deep wine (`#6e1f2f`) card with champagne-gold borders and typography, subtle twinkling sparkles, and blooming roses in two opposing corners.
-  - Displays **Saturday, 20 February 2027 · 8:00 PM onwards** at **J P Hotel and Wedding Square, Pilibhit**.
-- [x] **4.5 Location Map Card & Actions**
+  - Each card displays its uploaded event-wise background photo (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`) with a soft wine-tinted contrast scrim, animated small icon, day & date, time, venue, and dress-code pill with colour swatch(es).
+- [x] **4.3 A Few Loving Words — Couple Note & Blessings Card**
+  - Replace *Our Story* photo carousel with an ivory-and-gold editorial **A Few Loving Words** card featuring a gold lotus motif, corner roses, welcome note from Gaurav & Prachi, blessings note, and italic signature.
+- [x] **4.4 Location Map Card & Actions**
   - Illustrated venue map card with animated SVG travel route and pulsing location pin.
   - Tapping the map card or **"Get directions"** opens the Pilibhit Google Maps link in a new tab.
   - **"Copy address"** copies `J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit, Uttar Pradesh 262001` and shows `"Address copied to clipboard"` feedback.
-- [x] **4.6 Closing Section**
+- [x] **4.5 Closing Section**
   - Gold Ganesh ji emblem, `"We can't wait to celebrate with you"`, and `"With love, the Malik & Tomar families"`.
 
 ---
