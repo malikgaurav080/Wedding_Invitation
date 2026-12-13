@@ -10,14 +10,13 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - Import `Playfair Display` and `Montserrat` from Google Fonts with `display=swap`.
   - Wrap the mobile canvas cleanly (`max-width: 430px` centered frame on desktop with blush backdrop; edge-to-edge on mobile phones).
 - [x] **1.2 Define centralized `INVITE_DATA` configuration object**
-  - Populated with **Gaurav Malik** (son of Anandveer Singh & Suman Malik) & **Prachi Tomar** (daughter of Anil Chaudhary), monogram `G & P`, closing `"With love, the Malik & Tomar families"`, ISO wedding date (`2027-02-20T23:00:00+05:30`), venue **J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit**, Google Maps link, 5 Festivities functions, `coupleNote` welcome/blessings card, local `.jpeg` event backdrops (`Home.jpeg`, `Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`), and `./Mangal_Rang.mp3` audio playback.
+  - Populated with **Gaurav Malik** (son of Anandveer Singh & Suman Malik) & **Prachi Tomar** (daughter of Anil Chaudhary), monogram `G & P`, closing `"With love, the Malik & Tomar families"`, ISO wedding date (`2027-02-20T23:00:00+05:30`), venue **J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit**, Google Maps link, 5 Festivities functions, `coupleNote` welcome/blessings card, local `.jpeg` event backdrops (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`), and `./Mangal_Rang.mp3` audio playback.
 - [x] **1.3 Build pre-rendered SVG-to-bitmap asset cache**
   - Render complex SVG illustrations once at startup via offscreen `<canvas>` / `toDataURL()`:
     - Gold **Ganesh ji** emblem (cover, hero medallion, scroll header, closing).
     - Layered 3D-shaded **roses** (corner blooms, scroll accents, foreground/background book-cover roses).
     - **Marigold (*genda*)** garland strands for top-edge hanging strings.
-    - Blurred **Festivities scene backdrops** (pre-blurring `Haldi.jpeg`, `Mehandi.jpeg`, `Tika.jpeg`, `Engagement.jpeg`, `Phere.jpeg` plus bespoke SVG scenes for Mata Pujan & Sangeet on canvas once).
-    - Pre-blurred **`./Home.jpeg`** canvas copy for the hero gold arch background (with static-blur fallback).
+    - Blurred **Festivities scene fallback illustrations** rendered on canvas once.
 - [x] **1.4 Implement preloader & readiness gate**
   - Show elegant wine-and-gold loading indicator while waiting for `document.fonts.ready`, all 8 local photo preloads, bitmap baking, and optional audio metadata.
   - Add a 6-second safety timeout so slow networks still unlock `"Tap the book to open"`.
@@ -47,7 +46,7 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - On tap: 3D cover swings open (`rotateY`), camera smoothly zooms into Page 1, lightweight falling petal burst plays, and audio fades in (if MP3 enabled), then cleanly hands off to scrollable Page 1.
 - [x] **3.2 Build First Page (`100dvh` Hero)**
   - Lock height to `100dvh` with centered flex layout and responsive `clamp()` font sizes so nothing clips on `360×667` or `390×844` screens.
-  - Thin champagne-gold arch frame housing the pre-blurred, slowly scaling (`transform: scale(...)`) `./Home.jpeg` background.
+  - Thin champagne-gold arch frame with a soft blush-and-gold slow-breathing watercolor radial backdrop.
   - Sequence: Gold Ganesh ji medallion → `"Together with their families"` → letter-by-letter typed + soft-reveal **Gaurav Malik** → `"Son of Anandveer Singh & Suman Malik"` → `"&"` → letter-by-letter typed + soft-reveal **Prachi Tomar** → `"Daughter of Anil Chaudhary"` → invite line → animated scroll-down arrow.
 
 ---
@@ -82,6 +81,6 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - `prefers-reduced-motion: reduce` does **not** disable animations.
 - [x] **5.2 Re-verify updated build with real couple details & 8 local photos**
   - Test at `360×667` and `390×844` in headless Chrome:
-    - Confirm `G & P` cover, `Gaurav Malik` & `Prachi Tomar` names, `Daughter of Anil Chaudhary`, and `Home.jpeg` blurred arch backdrop render without clipping.
+    - Confirm `G & P` cover, `Gaurav Malik` & `Prachi Tomar` names, `Daughter of Anil Chaudhary`, and gold arch backdrop render without clipping.
     - Confirm all 8 local `.jpeg` photos load cleanly (`naturalWidth: 960`) and all 7 Festivities cards cycle smoothly.
     - Confirm Save the Date shows `Saturday, 20 February 2027`, countdown ticks to Feb 20, 2027, location & `"Our song"` links match, and **zero console errors**.

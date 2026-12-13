@@ -33,7 +33,6 @@ Create a **single-file interactive mobile-first wedding invitation website** (`i
 5. **Pheras** | Saturday, 20 February 2027 | 11:00 PM | J P Hotel and Wedding Square | Festive · Red & Gold (`#b91c1c`, `#d4af37`) *(event backdrop: `Phere.jpeg`)*
 
 ### Uploaded Event Photos *(Local `960×1280` JPEG Files)*
-- **Hero Arch Background (`./Home.jpeg`):** Soft, pre-blurred, slowly zooming background behind the names on Page 1 inside a thin champagne-gold arch frame.
 - **Haldi Card (`./Haldi.jpeg`):** Event backdrop for the *Haldi* card in Wedding Festivities.
 - **Mehendi Card (`./Mehandi.jpeg`):** Event backdrop for the *Mehendi* card in Wedding Festivities.
 - **Baraat Arrival Card (`./Baarat_Aagman.jpeg`):** Event backdrop for the *Baraat Arrival* card in Wedding Festivities.
@@ -61,7 +60,7 @@ Create a **single-file interactive mobile-first wedding invitation website** (`i
 
 ### 2. First Page — Full-Screen Hero (`100dvh`, Centred, Never Cut)
 - Sized strictly to `100dvh` (`min-height: 100svh; height: 100dvh`) with responsive `clamp()` sizing so nothing clips on compact phones (`360×667`) or taller phones (`430×932`).
-- Behind the text: **`./Home.jpeg`** inside a thin champagne-gold arch frame, pre-blurred onto an offscreen canvas with a slow Ken Burns scale animation.
+- Framed inside a thin champagne-gold arch with a slow-breathing soft blush-and-gold watercolor radial glow (zero external photo dependency).
 - Vertical hierarchy (centred):
   1. Gold **Ganesh ji** medallion.
   2. `"Together with their families"`

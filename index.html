@@ -674,7 +674,7 @@
       text-align: center;
     }
 
-    /* Gold arch frame housing Photo #1 blurred & slowly zooming */
+    /* Gold arch frame with luminous blush-and-gold watercolor glow */
     .hero-arch-frame {
       position: absolute;
       inset: 0;
@@ -684,38 +684,27 @@
         0 18px 42px rgba(110, 31, 47, 0.12),
         inset 0 0 0 5px rgba(251, 247, 242, 0.55);
       overflow: hidden;
-      background: linear-gradient(180deg, #f5e6e0 0%, #edd7d1 100%);
+      background: linear-gradient(180deg, #fcf5ee 0%, #f5e6e0 100%);
     }
 
     .hero-arch-zoom {
       position: absolute;
       inset: -8%;
       will-change: transform;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(232, 207, 138, 0.36) 0%, transparent 55%),
+        radial-gradient(circle at 72% 72%, rgba(196, 77, 99, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 50% 48%, rgba(255, 252, 248, 0.72) 0%, transparent 65%);
       animation: heroKenBurns 18s ease-in-out infinite alternate;
-    }
-
-    .hero-arch-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 48%;
-      opacity: 0.36;
-      display: block;
-    }
-
-    /* Static blur fallback if cross-origin canvas baking is blocked */
-    .hero-arch-img.is-static-blur {
-      filter: blur(8px);
-      transform: scale(1.06);
     }
 
     .hero-arch-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg,
-          rgba(251, 247, 242, 0.72) 0%,
-          rgba(251, 247, 242, 0.54) 48%,
-          rgba(248, 236, 232, 0.76) 100%);
+          rgba(251, 247, 242, 0.35) 0%,
+          rgba(251, 247, 242, 0.18) 48%,
+          rgba(248, 236, 232, 0.42) 100%);
     }
 
     @keyframes heroKenBurns {
@@ -1765,9 +1754,7 @@
     <section id="heroSection" class="hero-section">
       <div class="hero-arch-wrap">
         <div class="hero-arch-frame">
-          <div class="hero-arch-zoom anim-pauseable">
-            <img id="heroArchImg" class="hero-arch-img" alt="Couple portrait backdrop" />
-          </div>
+          <div class="hero-arch-zoom anim-pauseable"></div>
           <div class="hero-arch-scrim"></div>
         </div>
 
@@ -2034,7 +2021,6 @@
           bgImage: "./Phere.jpeg"
         }
       ],
-      heroPhoto: "./Home.jpeg",
       coupleNote: {
         message: "Two souls, one journey — your presence, laughter, and warm blessings mean the world to us as we begin our forever in Pilibhit.",
         blessings: "Your love and blessings are the greatest gift we could ever ask for.",
@@ -2239,8 +2225,7 @@
       roseWineBlur: "",
       roseBlushBlur: "",
       marigold: "",
-      scenes: {},
-      heroBlurredUrl: null
+      scenes: {}
     };
 
     function drawBlurredDownscale(source, w, h, passes = 2, factor = 0.16) {
@@ -2309,7 +2294,7 @@
     async function bakeAssetsAndPreload(onProgress) {
       let completed = 0;
       const customBgFuncs = INVITE_DATA.functions.filter((fn) => fn.bgImage);
-      const total = 11 + customBgFuncs.length + (INVITE_DATA.music.audioSrc ? 1 : 0);
+      const total = 10 + customBgFuncs.length + (INVITE_DATA.music.audioSrc ? 1 : 0);
       const tick = () => {
         completed++;
         onProgress(Math.min(100, Math.round((completed / total) * 100)));
@@ -2333,21 +2318,6 @@
         tick();
       });
 
-      // Preload Hero Photo #1 with CORS first to pre-blur onto canvas once
-      const heroPhotoTask = (async () => {
-        const res = await preloadPhoto(INVITE_DATA.heroPhoto, true);
-        if (res.ok && res.img) {
-          try {
-            AssetCache.heroBlurredUrl = drawBlurredDownscale(res.img, 420, 560, 2, 0.12);
-          } catch {
-            AssetCache.heroBlurredUrl = null;
-          }
-        } else {
-          await preloadPhoto(INVITE_DATA.heroPhoto, false);
-        }
-        tick();
-      })();
-
       const audioPreloadTask = INVITE_DATA.music.audioSrc
         ? new Promise((resolve) => {
             const a = new Audio();
@@ -2362,7 +2332,7 @@
       const fontTask = document.fonts ? document.fonts.ready : Promise.resolve();
 
       await Promise.race([
-        Promise.all([...svgTasks, ...scenePhotoTasks, heroPhotoTask, audioPreloadTask, fontTask]),
+        Promise.all([...svgTasks, ...scenePhotoTasks, audioPreloadTask, fontTask]),
         new Promise((res) => setTimeout(res, 6000))
       ]);
       onProgress(100);
@@ -2372,7 +2342,7 @@
        2. POPULATE DOM CONTENT & RENDER ASSETS
        ===================================================================== */
     function populateContent() {
-      const { couple, wedding, functions, coupleNote, heroPhoto } = INVITE_DATA;
+      const { couple, wedding, functions, coupleNote } = INVITE_DATA;
 
       // Book cover & Ganesh emblems
       document.getElementById("coverMonogram").textContent = couple.monogram;
@@ -2415,15 +2385,6 @@
         </div>
       `;
       }).join("");
-
-      // Hero photo #1 (prefer pre-blurred canvas bitmap, else static blurred image)
-      const heroImg = document.getElementById("heroArchImg");
-      if (AssetCache.heroBlurredUrl) {
-        heroImg.src = AssetCache.heroBlurredUrl;
-      } else {
-        heroImg.src = heroPhoto;
-        heroImg.classList.add("is-static-blur");
-      }
 
       document.getElementById("groomNameEl").setAttribute("aria-label", couple.groom);
       document.getElementById("groomParentsEl").textContent = couple.groomParents;
