@@ -10,7 +10,7 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - Import `Playfair Display` and `Montserrat` from Google Fonts with `display=swap`.
   - Wrap the mobile canvas cleanly (`max-width: 430px` centered frame on desktop with blush backdrop; edge-to-edge on mobile phones).
 - [x] **1.2 Define centralized `INVITE_DATA` configuration object**
-  - Populated with **Gaurav Malik** (son of Anandveer Singh & Suman Malik) & **Prachi Tomar** (daughter of Anil Chaudhary), monogram `G & P`, closing `"With love, the Malik & Tomar families"`, ISO wedding date (`2027-02-20T23:00:00+05:30`), venue **J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit**, Google Maps link, 5 Festivities functions, `coupleNote` welcome/blessings card, local `.jpeg` event backdrops (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`), and `./Mangal_Rang.mp3` audio playback.
+  - Populated with **Gaurav Malik** (son of Anandveer Singh & Suman Malik) & **Prachi Tomar** (daughter of Anil Chaudhary & Sunita Tomar), monogram `G & P`, closing `"With love, the Malik & Tomar families"`, ISO wedding date (`2027-02-21T00:00:00+05:30`), venue **Jalsa, J P Hotel and Wedding Square, Ghanshyam Colony, Pilibhit**, Google Maps link, 5 Festivities functions, `coupleNote` welcome/blessings card, local `.jpeg` event backdrops (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`), and `./Mangal_Rang.mp3` audio playback.
 - [x] **1.3 Build pre-rendered SVG-to-bitmap asset cache**
   - Render complex SVG illustrations once at startup via offscreen `<canvas>` / `toDataURL()`:
     - Gold **Ganesh ji** emblem (cover, hero medallion, scroll header, closing).
@@ -47,7 +47,7 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
 - [x] **3.2 Build First Page (`100dvh` Hero)**
   - Lock height to `100dvh` with centered flex layout and responsive `clamp()` font sizes so nothing clips on `360×667` or `390×844` screens.
   - Thin champagne-gold arch frame with a soft blush-and-gold slow-breathing watercolor radial backdrop.
-  - Sequence: Gold Ganesh ji medallion → `"Together with their families"` → letter-by-letter typed + soft-reveal **Gaurav Malik** → `"Son of Anandveer Singh & Suman Malik"` → `"&"` → letter-by-letter typed + soft-reveal **Prachi Tomar** → `"Daughter of Anil Chaudhary"` → invite line → animated scroll-down arrow.
+  - Sequence: Gold Ganesh ji medallion → `"Together with their families"` → letter-by-letter typed + soft-reveal **Gaurav Malik** → `"Son of Anandveer Singh & Suman Malik"` → `"&"` → letter-by-letter typed + soft-reveal **Prachi Tomar** → `"Daughter of Anil Chaudhary & Sunita Tomar"` → invite line → animated scroll-down arrow.
 
 ---
 
@@ -55,13 +55,13 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
 - [x] **4.1 Save the Date — Pull-to-Reveal Scroll, Countdown & `.ics` Calendar**
   - Render golden hanging rod, rolled scroll parchment, and dangling tassel with animated drag-down finger prompt.
   - Implement pointer/touch drag gesture (`pointerdown` / `pointermove` / `pointerup`) + tap-to-unroll fallback on the tassel.
-  - On reveal: unroll scroll showing Ganesh ji, rose corners, gold border, and **Saturday, 20 February 2027 · Pheras at 11:00 PM**; fire celebratory petal + gold confetti burst.
-  - Render one-line live countdown (`DD days · HH hrs · MM min · SS sec`) synced to `2027-02-20T23:00:00+05:30`.
+  - On reveal: unroll scroll showing Ganesh ji, rose corners, gold border, and **Saturday, 20 February 2027 · Pheras at Midnight · Jalsa, J P Hotel & Wedding Square, Pilibhit**; fire celebratory petal + gold confetti burst.
+  - Render one-line live countdown (`DD days · HH hrs · MM min · SS sec`) synced to `2027-02-21T00:00:00+05:30`.
   - Implement **"Add to calendar"** button generating and downloading `Gaurav-Prachi-Wedding.ics`.
 - [x] **4.2 Wedding Festivities — Swipeable 3D Card Carousel**
   - Render infinite-loop 3D perspective card carousel for all 5 functions (*Haldi*, *Mehendi*, *Baraat Arrival*, *Engagement*, *Pheras*).
   - Active centre card sharp and elevated; adjacent cards scaled down, angled, and softly dimmed; snap **one card per swipe** via touch gestures (plus tap on adjacent cards/arrows).
-  - Each card displays its uploaded event-wise background photo (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`) with a soft wine-tinted contrast scrim, animated small icon, day & date, time, venue, and dress-code pill with colour swatch(es).
+  - Each card displays its uploaded event-wise background photo (`Haldi.jpeg`, `Mehandi.jpeg`, `Baarat_Aagman.jpeg`, `Engagement.jpeg`, `Phere.jpeg`) with a soft wine-tinted contrast scrim, animated small icon, day & date, time, and venue (no dress code pill).
 - [x] **4.3 A Few Loving Words — Couple Note & Blessings Card**
   - Replace *Our Story* photo carousel with an ivory-and-gold editorial **A Few Loving Words** card featuring a gold lotus motif, corner roses, welcome note from Gaurav & Prachi, blessings note, and italic signature.
 - [x] **4.4 Location Map Card & Actions**
@@ -81,6 +81,6 @@ Use this checklist to implement, optimize, and verify the single-file interactiv
   - `prefers-reduced-motion: reduce` does **not** disable animations.
 - [x] **5.2 Re-verify updated build with real couple details & 8 local photos**
   - Test at `360×667` and `390×844` in headless Chrome:
-    - Confirm `G & P` cover, `Gaurav Malik` & `Prachi Tomar` names, `Daughter of Anil Chaudhary`, and gold arch backdrop render without clipping.
+    - Confirm `G & P` cover, `Gaurav Malik` & `Prachi Tomar` names, `Daughter of Anil Chaudhary & Sunita Tomar`, and gold arch backdrop render without clipping.
     - Confirm all 8 local `.jpeg` photos load cleanly (`naturalWidth: 960`) and all 7 Festivities cards cycle smoothly.
     - Confirm Save the Date shows `Saturday, 20 February 2027`, countdown ticks to Feb 20, 2027, location & `"Our song"` links match, and **zero console errors**.
